@@ -1,5 +1,6 @@
 
 import os
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -12,12 +13,16 @@ from pathlib import Path
 env_path = Path(__file__).resolve().parents[2] / ".env"
 if not env_path.exists():
     env_path = Path(__file__).resolve().parents[1] / ".env"
-load_dotenv(env_path)
+if env_path.exists():
+    load_dotenv(env_path)
+else:
+    load_dotenv()
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY") or os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
-    raise RuntimeError("JWT_SECRET_KEY is missing from .env")
+    print("Warning: JWT_SECRET_KEY is not set; using an ephemeral fallback key. Set JWT_SECRET_KEY in environment variables.")
+    SECRET_KEY = secrets.token_urlsafe(32)
 
 ALGORITHM = "HS256"
 

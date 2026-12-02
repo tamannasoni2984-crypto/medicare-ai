@@ -1,4 +1,5 @@
 
+import os
 import sys
 from pathlib import Path
 
@@ -36,15 +37,22 @@ app = FastAPI(
     version="1.0.0"
 )
 
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+extra_origins = os.getenv("FRONTEND_URL", "")
+for origin in extra_origins.split(","):
+    cleaned = origin.strip().rstrip("/")
+    if cleaned and cleaned not in allowed_origins:
+        allowed_origins.append(cleaned)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
-    allow_origin_regex=r"https://.*\.ngrok(-free)?\.(app|dev|io)",
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.(onrender\.com|vercel\.app|netlify\.app|ngrok(-free)?\.(app|dev|io))",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
