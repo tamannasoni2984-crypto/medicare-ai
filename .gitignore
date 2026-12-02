@@ -1,0 +1,29 @@
+﻿# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python / Virtual Environment / Bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Local Databases & Vector Storage
+*.db
+*.sqlite3
+backend/medicare.db
+ai/knowledge_base/chroma_db/
+backend/storage/medical_reports/pdfs/
+
+# Node / Vite Build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
