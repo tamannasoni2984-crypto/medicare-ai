@@ -1,4 +1,4 @@
-# MediCare AI
+<img width="959" height="416" alt="image" src="https://github.com/user-attachments/assets/e3959a32-3041-4e6a-9971-5c8856170436" /># MediCare AI
 
 **MediCare AI** is a full-stack Hospital Management, AI Healthcare Education Assistant, and Telehealth platform featuring role-separated portals for **Patients**, **Doctors**, and **Administrators**.
 
@@ -25,6 +25,8 @@
 ---
 ## Backend-link
 **Backend** - https://medicare-ai-1-ezl6.onrender.com/
+**Frontend** - https://medicare-aihospital-management-system.netlify.app
+
 ## Tech Stack
 
 | Layer | Technologies |
