@@ -1,0 +1,15 @@
+[build]
+  base = "frontend"
+  command = "npm install --include=dev && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Public URL of the FastAPI backend hosted on Render (not a secret).
+  VITE_API_URL = "https://medicare-ai-1-ezl6.onrender.com"
+
+# Single-page app: serve index.html for client-side routes such as /admin
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
